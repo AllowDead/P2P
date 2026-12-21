@@ -1,0 +1,12 @@
+{
+  "nodes": 13,
+  "k": 3,
+  "alpha": 3,
+  "replicas": 3,
+  "ttl": 120,
+  "republish": 60,
+  "refresh": 30,
+  "timeout": 2,
+  "max_payload": 65536,
+  "NODE_ID_BITS": 256
+}

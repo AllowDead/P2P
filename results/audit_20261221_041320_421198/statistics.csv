@@ -1,0 +1,9 @@
+﻿bootstrap,metric,n,minimum,maximum,median,mean
+star,cold_ms,1,4739.858,4739.858,4739.858,4739.858
+star,lookup_ms,30,5.279,12.818,8.9795,8.793633333333334
+star,rpc,30,4,6,5.0,4.833333333333333
+star,iterations,30,2,2,2.0,2
+ring,cold_ms,1,4864.717,4864.717,4864.717,4864.717
+ring,lookup_ms,30,3.862,14.004,7.879,8.203766666666667
+ring,rpc,30,4,7,5.0,5.066666666666666
+ring,iterations,30,2,3,2.0,2.1

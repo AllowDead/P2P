@@ -1,0 +1,22 @@
+Этап 1: 100/100 PING / PONG, идентификаторы и эхо совпали.
+  ПРИНЯТО: тело 65536 байт, весь кадр 65560 байт.
+  ОТКЛОНЕНО: заявлено 65537 байт, отправлен только заголовок (24 байта).
+  Журнал 100 пар: C:\Users\Fedor\PycharmProjects\p2p13\results\20261221_041212_629eb4f8\ping_pong.csv
+Этап 2: поиск 30/30, неполные таблицы у 13/13 узлов.
+  До сходимости: 2 раунда(ов). Подробности: run.json, stage2.lookups.
+Этап 3: запись подтвердили N02, N09, N03
+  После остановки N02 читатель N04 получил версию 1.
+  После остановки bootstrap N00: FIND_NODE и FIND_VALUE успешны.
+Результаты: C:\Users\Fedor\PycharmProjects\p2p13\results\20261221_041212_629eb4f8
+Traceback (most recent call last):
+  File "C:\Users\Fedor\PycharmProjects\p2p13\demo.py", line 253, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\Fedor\PycharmProjects\p2p13\demo.py", line 237, in main
+    data["candidate_failure"] = candidate_failure(workers)
+                                ~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "C:\Users\Fedor\PycharmProjects\p2p13\demo.py", line 136, in candidate_failure
+    result = json.loads(proc.stdout.readline())
+                        ~~~~~~~~~~~~~~~~~~~~^^
+  File "<frozen codecs>", line 322, in decode
+KeyboardInterrupt
