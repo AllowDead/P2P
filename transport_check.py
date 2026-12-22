@@ -1,5 +1,6 @@
 """Клиент проверки TCP, выполняется внутри первого узла."""
 import asyncio
+from secure import connect
 import json
 import uuid
 
@@ -11,14 +12,14 @@ def require(condition, message):
         raise RuntimeError(message)
 
 
-async def transport(sender, addr):
-    reader, writer = await asyncio.open_connection(*addr)
+async def transport(sender, addr, ctx, expected):
+    reader, writer, sid, public = await connect(ctx, addr, expected)
     try:
         ids = [uuid.uuid4().bytes for _ in range(100)]
-        frames = [frame(PING, encode({"sender": sender, "echo": "x"*i}), ident)
+        frames = [sid + frame(PING, encode({"sender": sender, "echo": "x"*i}), ident)
                   for i, ident in enumerate(ids)]
         # Пишем неполный заголовок, затем часть тела, затем серию кадров подряд.
-        for part in (frames[0][:7], frames[0][7:31], frames[0][31:] + b"".join(frames[1:])):
+        for part in (frames[0][:39], frames[0][39:63], frames[0][63:] + b"".join(frames[1:])):
             writer.write(part)
             await writer.drain()
             await asyncio.sleep(.01)
@@ -29,7 +30,7 @@ async def transport(sender, addr):
                     "Нарушена граница кадра")
             pairs.append({"number": i + 1, "request": "PING", "response": "PONG",
                           "ping_id": ident.hex(), "pong_id": received.hex(),
-                          "ping_payload_bytes": len(frames[i]) - HEADER.size,
+                          "ping_payload_bytes": len(frames[i]) - HEADER.size - len(sid),
                           "pong_payload_bytes": len(raw), "echo_bytes": i, "matched": True})
 
         # Дополнительное поле увеличивает запрос до границы, ответ остаётся коротким.
@@ -39,12 +40,12 @@ async def transport(sender, addr):
         maximum_id = uuid.uuid4().bytes
         maximum = frame(PING, encode(sample), maximum_id)
         require(len(maximum) == limit + HEADER.size, "Неверная длина контрольного кадра")
-        writer.write(maximum)
+        writer.write(sid + maximum)
         await writer.drain()
         kind, flags, received, raw = await read_frame(reader)
         require((kind, flags, received) == (PONG, 1, maximum_id)
                 and json.loads(raw)["echo"] == "limit", "Максимальный кадр не подтверждён")
-        writer.write(HEADER.pack(1, PING, 0, uuid.uuid4().bytes, limit + 1))
+        writer.write(sid + HEADER.pack(1, PING, 0, uuid.uuid4().bytes, limit + 1))
         await writer.drain()
         end = await asyncio.wait_for(reader.read(1), CFG["timeout"] / 2)
         require(end == b"", "Узел не отклонил заголовок без тела")

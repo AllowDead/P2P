@@ -1,6 +1,8 @@
 """Оркестратор знает адреса процессов только для запуска и независимой проверки."""
 import time
 import argparse
+from secure import Authority
+CA = Authority()
 import csv
 import hashlib
 import json
@@ -24,6 +26,7 @@ def require(condition, message):
 
 class Worker:
     def __init__(self, path):
+        CA.provision(path)
         path.mkdir(parents=True, exist_ok=True)
         self.stderr = (path / "stderr.log").open("ab")
         self.process = subprocess.Popen([sys.executable, "-u", str(ROOT / "node.py"), str(path)],
@@ -163,12 +166,15 @@ def export(out, data):
         (out/"replication.json").write_text(json.dumps(s, indent=2), "utf-8")
         summary.update(acks=len(s["publication"]["keepers"]), after_failure=s["after_failure"]["found"],
                        after_seed=s["after_seed_value"]["found"], candidate=data["candidate_failure"]["found"])
+    if "stage4" in data:
+        summary.update(tls=data["stage4"]["version"], security=data["stage4"]["passed"],
+                       marker_visible=data["stage4"]["marker_visible"])
     table(out, "summary.csv", [summary])
 
 
 def frames(workers, out, data):
     n = workers[1]
-    data["stage1"] = workers[0].call("frames", addr=n.peer["addr"])
+    data["stage1"] = workers[0].call("frames", addr=n.peer["addr"], expected=n.id)
     check = data["stage1"]
     pairs = check.pop("pairs")
     check["pairs_file"] = "ping_pong.csv"
@@ -180,13 +186,27 @@ def frames(workers, out, data):
     print(f"  ПРИНЯТО: тело {check['max_payload_accepted']} байт, "
           f"весь кадр {check['max_frame_bytes']} байт.")
     print(f"  ОТКЛОНЕНО: заявлено {check['oversize_rejected']} байт, "
-          f"отправлен только заголовок ({check['oversize_bytes_sent']} байта).")
+          f"после префикса отправлен только заголовок ({check['oversize_bytes_sent']} байта).")
     print("  Журнал 100 пар:", out / check["pairs_file"], flush=True)
+
+
+def security(out):
+    import asyncio
+    from stage4_check import run
+    with tempfile.TemporaryDirectory() as folder:
+        root = Path(folder)
+        CA.provision(root/"sender")
+        receiver = Worker(root/"receiver")
+        try:
+            return asyncio.run(run(root/"sender", receiver, out))
+        finally:
+            receiver.close()
+            (out/"receiver_stderr.log").write_bytes((root/"receiver"/"stderr.log").read_bytes())
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--stage", type=int, choices=[1, 2, 3], default=3,
+    parser.add_argument("--stage", type=int, choices=[1, 2, 3, 4], default=4,
                         help="Выполнить этапы с первого до выбранного")
     parser.add_argument("--bootstrap", choices=["star", "ring"], default="star")
     args = parser.parse_args()
@@ -210,11 +230,11 @@ def main():
                 data["nodes"][f"N{i:02}"] = n.peer
                 if i and args.stage >= 2:
                     seed = workers[0 if args.bootstrap == "star" else i-1]
-                    n.call("join", addr=seed.peer["addr"])
+                    n.call("join", addr=seed.peer["addr"], expected=seed.id)
                     data["edges"].append([n.id, seed.id])
             if args.stage >= 2:
                 if args.bootstrap == "ring":
-                    workers[0].call("join", addr=workers[-1].peer["addr"])
+                    workers[0].call("join", addr=workers[-1].peer["addr"], expected=workers[-1].id)
                     data["edges"].append([workers[0].id, workers[-1].id])
                 # Самопоиск после того, как все процессы уже запущены.
                 for n in workers:
@@ -226,7 +246,7 @@ def main():
                 data["stage2"] = checks(workers, random.Random(13))
                 print(f"Этап 2: поиск 30/30, неполные таблицы у {data['stage2']['incomplete']}/{count} узлов.")
                 print(f"  До сходимости: {len(data['convergence'])} раунда(ов). Подробности: run.json, stage2.lookups.")
-            if args.stage == 3:
+            if args.stage >= 3:
                 data["stage3"] = storage(workers)
                 case = data["stage3"]
                 names = {p["id"]: name for name, p in data["nodes"].items()}
@@ -236,6 +256,9 @@ def main():
                 print(f"  После остановки bootstrap {names[case['seed']]}: FIND_NODE и FIND_VALUE успешны.")
                 data["candidate_failure"] = candidate_failure(workers)
                 print("Отказ посредника во время поиска: цель найдена.")
+            if args.stage >= 4:
+                data["stage4"] = security(out)
+                print("Этап 4: TLS 1.3, взаимная аутентификация, replay и отрицательные тесты OK")
             export(out, data)
             data["passed"] = True
         finally:

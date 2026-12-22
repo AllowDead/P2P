@@ -30,7 +30,7 @@ def run():
             data["restart"] = dict(before=old, after=a.id, versions=[first["sequence_number"], second["sequence_number"]])
             require(a.id == old and data["restart"]["versions"] == [1, 2], "Перезапуск")
             for n in (b, c):
-                n.call("join", addr=a.peer["addr"])
+                n.call("join", addr=a.peer["addr"], expected=a.id)
             c.call("reject_store", enabled=True)
             b.call("reject_store", enabled=True)
             failed = a.call("publish")
