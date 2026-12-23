@@ -1,1 +1,2 @@
 cryptography>=43,<51
+matplotlib>=3.9.2,<4
