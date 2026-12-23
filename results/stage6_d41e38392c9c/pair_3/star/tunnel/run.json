@@ -1,0 +1,781 @@
+{
+  "bootstrap": "star",
+  "seed": 1303,
+  "scenario": "tunnel",
+  "config": {
+    "nodes": 13,
+    "k": 3,
+    "alpha": 3,
+    "replicas": 3,
+    "ttl": 120,
+    "republish": 60,
+    "refresh": 30,
+    "timeout": 2,
+    "max_payload": 65536,
+    "NODE_ID_BITS": 256,
+    "relay_count": 2,
+    "max_hops": 3,
+    "tunnel_ttl": 90,
+    "heartbeat": 5,
+    "pool_size": 1,
+    "failure_threshold": 1
+  },
+  "netem": null,
+  "python": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+  "system": "Linux",
+  "cryptography": "43.0.0",
+  "clock": "monotonic",
+  "source_sha256": "c492cf6a427a659eb00b0a63b6b025c80f27df58d207e7607a4694712579f084",
+  "nodes": [
+    {
+      "id": "d095ea1cfc1e3dda276de59b584c280e16cb159b3998457e6c5bc1258beeb2d0",
+      "public": "91dab8160a8ab8ab0409a8c0c3e958d961ef7e16007965cdc7fadca8723f470e",
+      "addr": [
+        "127.0.0.1",
+        37475
+      ]
+    },
+    {
+      "id": "abba488f9283221237b3eb639f5727e78d7e4f3201aaa8d4e46223013cfa02ac",
+      "public": "7deaccc3af43865ee75b74dbd4a331900d9dcb1729d577c61a03c8b754ce9e11",
+      "addr": [
+        "127.0.0.1",
+        43681
+      ]
+    },
+    {
+      "id": "08cef1c542892adeb5d3e9e77feb668cc551d01c9075bafe90b80cdb35bdd100",
+      "public": "009c9a7e55257f4aa4f8e010d038df4f988572abc7bc2aecffaa55eb219f7e4e",
+      "addr": [
+        "127.0.0.1",
+        43653
+      ]
+    },
+    {
+      "id": "5e4df14b6e323f9e56685f58772f140515366c861cf9e0e11901b0dcb797f126",
+      "public": "6b218d9f581dffe8603b03c112c78c5c1951782e3aad3f1d827c235bf916ff0a",
+      "addr": [
+        "127.0.0.1",
+        41785
+      ]
+    },
+    {
+      "id": "fd92442c1e76290f8b0e15c3bee08ea7dae4c4c338eb2163cb6de3aed24b65b0",
+      "public": "00a4894632607070527fa7e37413d7e35b10d794055edaff638e1423363d5a2d",
+      "addr": [
+        "127.0.0.1",
+        42661
+      ]
+    },
+    {
+      "id": "2a83d0d19951b969cfcd7fdf997aa7c0e7f54503eb509bd529163eeec39e9975",
+      "public": "021b1a2a80b34f0dcaecbb37a2288290911ebd608834d04d8c35d138453a9b19",
+      "addr": [
+        "127.0.0.1",
+        38707
+      ]
+    },
+    {
+      "id": "40993ef886af29e119e099176227cca6041e7112f019dde07a2fda3a798fa423",
+      "public": "5d12cf4b9d4295297861cce22704d16e7efa531b0de20e7811d5e0ec52466c55",
+      "addr": [
+        "127.0.0.1",
+        45695
+      ]
+    },
+    {
+      "id": "2176bc72de2e31ce75076bb6e0bb19d45f736ae785f05ae0ad68a9e72e02b20f",
+      "public": "8a6798ca189e2f14ee65302ef06a60dad976d7f4ddb46588a53499d3abc91dd5",
+      "addr": [
+        "127.0.0.1",
+        43281
+      ]
+    },
+    {
+      "id": "2e3b560b2fc0035895a6ecf64e89e8c43a9155d1e4ad479ad74490d3ef5e788d",
+      "public": "e67df1c8071bd61088e04c4e671de4e4160835f81e4a9339586820b5e891d5c7",
+      "addr": [
+        "127.0.0.1",
+        41657
+      ]
+    },
+    {
+      "id": "26cf8cea5836cf4bbdde0124631ea846bc47f4932778e3001dbd2b5bd1cbcedd",
+      "public": "13f83a4f63132db343f179482e78bcc4a045d3e7aa2e167a5452b4ca8e267df9",
+      "addr": [
+        "127.0.0.1",
+        44881
+      ]
+    },
+    {
+      "id": "7b46cb93756ad6e7df2150abb53f456186f6fb30c851621f429bd69583aabe49",
+      "public": "ca1ed09cccfa32a78c56431fb04b6d1c0522721133fb94a2dabdaf103614f3d5",
+      "addr": [
+        "127.0.0.1",
+        35197
+      ]
+    },
+    {
+      "id": "52d361883eee739d0cb33fd229b6f9e93fee6ca7deea477d745abeb308bdc421",
+      "public": "efbee1293633d47553b1ff41fe222f975d2d0f187e7698c9214f3ee2435a1575",
+      "addr": [
+        "127.0.0.1",
+        44887
+      ]
+    },
+    {
+      "id": "ca148fa7853dc11f123fb3cc95305ec656f7628763256c99d074dd2e5f27f5e6",
+      "public": "3e6b49ab43c206472c93e2bea5e32a1e734bc8d4fd017925f6d4a089bc62523c",
+      "addr": [
+        "127.0.0.1",
+        40153
+      ]
+    }
+  ],
+  "edges": [
+    [
+      1,
+      0
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      4,
+      0
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      6,
+      0
+    ],
+    [
+      7,
+      0
+    ],
+    [
+      8,
+      0
+    ],
+    [
+      9,
+      0
+    ],
+    [
+      10,
+      0
+    ],
+    [
+      11,
+      0
+    ],
+    [
+      12,
+      0
+    ]
+  ],
+  "passed": true,
+  "start_utc": "2026-12-22T22:44:43.649797+00:00",
+  "convergence_pairs": [
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      4,
+      6
+    ],
+    [
+      5,
+      7
+    ],
+    [
+      6,
+      8
+    ],
+    [
+      7,
+      9
+    ],
+    [
+      8,
+      10
+    ],
+    [
+      9,
+      11
+    ],
+    [
+      10,
+      12
+    ],
+    [
+      11,
+      0
+    ],
+    [
+      12,
+      1
+    ]
+  ],
+  "convergence": [
+    {
+      "found": 13,
+      "total": 13,
+      "contacts": 99
+    },
+    {
+      "found": 13,
+      "total": 13,
+      "contacts": 99
+    }
+  ],
+  "cold_ms": 3482.558,
+  "publication": {
+    "key": "0606c686f5c27e98ad2dd9136b585dfa6ed5eacf667198c3980fc8c08c673b02",
+    "keepers": [
+      "08cef1c542892adeb5d3e9e77feb668cc551d01c9075bafe90b80cdb35bdd100",
+      "26cf8cea5836cf4bbdde0124631ea846bc47f4932778e3001dbd2b5bd1cbcedd",
+      "2176bc72de2e31ce75076bb6e0bb19d45f736ae785f05ae0ad68a9e72e02b20f"
+    ],
+    "sequence": 1,
+    "ok": true
+  },
+  "build": {
+    "tunnel_id": "00174107927743da8f9898c7285fc321",
+    "state": "ACTIVE",
+    "route": [
+      "d095ea1cfc1e3dda276de59b584c280e16cb159b3998457e6c5bc1258beeb2d0",
+      "5e4df14b6e323f9e56685f58772f140515366c861cf9e0e11901b0dcb797f126",
+      "08cef1c542892adeb5d3e9e77feb668cc551d01c9075bafe90b80cdb35bdd100",
+      "abba488f9283221237b3eb639f5727e78d7e4f3201aaa8d4e46223013cfa02ac"
+    ],
+    "build_ms": 130.462,
+    "tls": "TLSv1.3"
+  },
+  "marker": "P2P-5fcbab01af9349a49e3a11f61bd4873a",
+  "first": {
+    "tunnel_id": "00174107927743da8f9898c7285fc321",
+    "state": "ACTIVE",
+    "route": [
+      "d095ea1cfc1e3dda276de59b584c280e16cb159b3998457e6c5bc1258beeb2d0",
+      "5e4df14b6e323f9e56685f58772f140515366c861cf9e0e11901b0dcb797f126",
+      "08cef1c542892adeb5d3e9e77feb668cc551d01c9075bafe90b80cdb35bdd100",
+      "abba488f9283221237b3eb639f5727e78d7e4f3201aaa8d4e46223013cfa02ac"
+    ],
+    "build_ms": 130.462,
+    "tls": "TLSv1.3",
+    "status": "received",
+    "message_id": "0144d3d67a2d4859a6131edbf3c3cbee",
+    "delay_ms": 30.036
+  },
+  "active": [
+    {
+      "tunnel_id": "00174107927743da8f9898c7285fc321",
+      "state": "ACTIVE",
+      "route": [
+        "d095ea1cfc1e3dda276de59b584c280e16cb159b3998457e6c5bc1258beeb2d0",
+        "5e4df14b6e323f9e56685f58772f140515366c861cf9e0e11901b0dcb797f126",
+        "08cef1c542892adeb5d3e9e77feb668cc551d01c9075bafe90b80cdb35bdd100",
+        "abba488f9283221237b3eb639f5727e78d7e4f3201aaa8d4e46223013cfa02ac"
+      ],
+      "build_ms": 130.462,
+      "tls": "TLSv1.3",
+      "status": "received",
+      "message_id": "49815a2f4f8347a7b426a44626020649",
+      "delay_ms": 17.362
+    },
+    {
+      "tunnel_id": "00174107927743da8f9898c7285fc321",
+      "state": "ACTIVE",
+      "route": [
+        "d095ea1cfc1e3dda276de59b584c280e16cb159b3998457e6c5bc1258beeb2d0",
+        "5e4df14b6e323f9e56685f58772f140515366c861cf9e0e11901b0dcb797f126",
+        "08cef1c542892adeb5d3e9e77feb668cc551d01c9075bafe90b80cdb35bdd100",
+        "abba488f9283221237b3eb639f5727e78d7e4f3201aaa8d4e46223013cfa02ac"
+      ],
+      "build_ms": 130.462,
+      "tls": "TLSv1.3",
+      "status": "received",
+      "message_id": "fb815b9fd21c436990ff378a98c1d717",
+      "delay_ms": 18.728
+    },
+    {
+      "tunnel_id": "00174107927743da8f9898c7285fc321",
+      "state": "ACTIVE",
+      "route": [
+        "d095ea1cfc1e3dda276de59b584c280e16cb159b3998457e6c5bc1258beeb2d0",
+        "5e4df14b6e323f9e56685f58772f140515366c861cf9e0e11901b0dcb797f126",
+        "08cef1c542892adeb5d3e9e77feb668cc551d01c9075bafe90b80cdb35bdd100",
+        "abba488f9283221237b3eb639f5727e78d7e4f3201aaa8d4e46223013cfa02ac"
+      ],
+      "build_ms": 130.462,
+      "tls": "TLSv1.3",
+      "status": "received",
+      "message_id": "652c903d09f647ddbf8937e1f8260edd",
+      "delay_ms": 16.57
+    },
+    {
+      "tunnel_id": "00174107927743da8f9898c7285fc321",
+      "state": "ACTIVE",
+      "route": [
+        "d095ea1cfc1e3dda276de59b584c280e16cb159b3998457e6c5bc1258beeb2d0",
+        "5e4df14b6e323f9e56685f58772f140515366c861cf9e0e11901b0dcb797f126",
+        "08cef1c542892adeb5d3e9e77feb668cc551d01c9075bafe90b80cdb35bdd100",
+        "abba488f9283221237b3eb639f5727e78d7e4f3201aaa8d4e46223013cfa02ac"
+      ],
+      "build_ms": 130.462,
+      "tls": "TLSv1.3",
+      "status": "received",
+      "message_id": "dbdd789de227476597575bb604ae67cf",
+      "delay_ms": 21.352
+    },
+    {
+      "tunnel_id": "00174107927743da8f9898c7285fc321",
+      "state": "ACTIVE",
+      "route": [
+        "d095ea1cfc1e3dda276de59b584c280e16cb159b3998457e6c5bc1258beeb2d0",
+        "5e4df14b6e323f9e56685f58772f140515366c861cf9e0e11901b0dcb797f126",
+        "08cef1c542892adeb5d3e9e77feb668cc551d01c9075bafe90b80cdb35bdd100",
+        "abba488f9283221237b3eb639f5727e78d7e4f3201aaa8d4e46223013cfa02ac"
+      ],
+      "build_ms": 130.462,
+      "tls": "TLSv1.3",
+      "status": "received",
+      "message_id": "ddd91432f23e42e5a70c5b51db768a70",
+      "delay_ms": 27.665
+    },
+    {
+      "tunnel_id": "00174107927743da8f9898c7285fc321",
+      "state": "ACTIVE",
+      "route": [
+        "d095ea1cfc1e3dda276de59b584c280e16cb159b3998457e6c5bc1258beeb2d0",
+        "5e4df14b6e323f9e56685f58772f140515366c861cf9e0e11901b0dcb797f126",
+        "08cef1c542892adeb5d3e9e77feb668cc551d01c9075bafe90b80cdb35bdd100",
+        "abba488f9283221237b3eb639f5727e78d7e4f3201aaa8d4e46223013cfa02ac"
+      ],
+      "build_ms": 130.462,
+      "tls": "TLSv1.3",
+      "status": "received",
+      "message_id": "bf2962bfcca94e1f8291061779c8e0c7",
+      "delay_ms": 24.209
+    },
+    {
+      "tunnel_id": "00174107927743da8f9898c7285fc321",
+      "state": "ACTIVE",
+      "route": [
+        "d095ea1cfc1e3dda276de59b584c280e16cb159b3998457e6c5bc1258beeb2d0",
+        "5e4df14b6e323f9e56685f58772f140515366c861cf9e0e11901b0dcb797f126",
+        "08cef1c542892adeb5d3e9e77feb668cc551d01c9075bafe90b80cdb35bdd100",
+        "abba488f9283221237b3eb639f5727e78d7e4f3201aaa8d4e46223013cfa02ac"
+      ],
+      "build_ms": 130.462,
+      "tls": "TLSv1.3",
+      "status": "received",
+      "message_id": "2078b4b402d64e588b74338ca5ef37b5",
+      "delay_ms": 21.987
+    },
+    {
+      "tunnel_id": "00174107927743da8f9898c7285fc321",
+      "state": "ACTIVE",
+      "route": [
+        "d095ea1cfc1e3dda276de59b584c280e16cb159b3998457e6c5bc1258beeb2d0",
+        "5e4df14b6e323f9e56685f58772f140515366c861cf9e0e11901b0dcb797f126",
+        "08cef1c542892adeb5d3e9e77feb668cc551d01c9075bafe90b80cdb35bdd100",
+        "abba488f9283221237b3eb639f5727e78d7e4f3201aaa8d4e46223013cfa02ac"
+      ],
+      "build_ms": 130.462,
+      "tls": "TLSv1.3",
+      "status": "received",
+      "message_id": "752fbd66269e497e8784cfdc0fecffe2",
+      "delay_ms": 18.296
+    },
+    {
+      "tunnel_id": "00174107927743da8f9898c7285fc321",
+      "state": "ACTIVE",
+      "route": [
+        "d095ea1cfc1e3dda276de59b584c280e16cb159b3998457e6c5bc1258beeb2d0",
+        "5e4df14b6e323f9e56685f58772f140515366c861cf9e0e11901b0dcb797f126",
+        "08cef1c542892adeb5d3e9e77feb668cc551d01c9075bafe90b80cdb35bdd100",
+        "abba488f9283221237b3eb639f5727e78d7e4f3201aaa8d4e46223013cfa02ac"
+      ],
+      "build_ms": 130.462,
+      "tls": "TLSv1.3",
+      "status": "received",
+      "message_id": "417dc00d212040a28598273f78440bed",
+      "delay_ms": 27.416
+    },
+    {
+      "tunnel_id": "00174107927743da8f9898c7285fc321",
+      "state": "ACTIVE",
+      "route": [
+        "d095ea1cfc1e3dda276de59b584c280e16cb159b3998457e6c5bc1258beeb2d0",
+        "5e4df14b6e323f9e56685f58772f140515366c861cf9e0e11901b0dcb797f126",
+        "08cef1c542892adeb5d3e9e77feb668cc551d01c9075bafe90b80cdb35bdd100",
+        "abba488f9283221237b3eb639f5727e78d7e4f3201aaa8d4e46223013cfa02ac"
+      ],
+      "build_ms": 130.462,
+      "tls": "TLSv1.3",
+      "status": "received",
+      "message_id": "81d054085d4a4ec490776bc40c4c11ce",
+      "delay_ms": 25.9
+    },
+    {
+      "tunnel_id": "00174107927743da8f9898c7285fc321",
+      "state": "ACTIVE",
+      "route": [
+        "d095ea1cfc1e3dda276de59b584c280e16cb159b3998457e6c5bc1258beeb2d0",
+        "5e4df14b6e323f9e56685f58772f140515366c861cf9e0e11901b0dcb797f126",
+        "08cef1c542892adeb5d3e9e77feb668cc551d01c9075bafe90b80cdb35bdd100",
+        "abba488f9283221237b3eb639f5727e78d7e4f3201aaa8d4e46223013cfa02ac"
+      ],
+      "build_ms": 130.462,
+      "tls": "TLSv1.3",
+      "status": "received",
+      "message_id": "1b3395de212a4b8f9e9131891b8a38f3",
+      "delay_ms": 19.121
+    },
+    {
+      "tunnel_id": "00174107927743da8f9898c7285fc321",
+      "state": "ACTIVE",
+      "route": [
+        "d095ea1cfc1e3dda276de59b584c280e16cb159b3998457e6c5bc1258beeb2d0",
+        "5e4df14b6e323f9e56685f58772f140515366c861cf9e0e11901b0dcb797f126",
+        "08cef1c542892adeb5d3e9e77feb668cc551d01c9075bafe90b80cdb35bdd100",
+        "abba488f9283221237b3eb639f5727e78d7e4f3201aaa8d4e46223013cfa02ac"
+      ],
+      "build_ms": 130.462,
+      "tls": "TLSv1.3",
+      "status": "received",
+      "message_id": "b004872e7dc54f8f8fe9baa56f1200ba",
+      "delay_ms": 15.009
+    },
+    {
+      "tunnel_id": "00174107927743da8f9898c7285fc321",
+      "state": "ACTIVE",
+      "route": [
+        "d095ea1cfc1e3dda276de59b584c280e16cb159b3998457e6c5bc1258beeb2d0",
+        "5e4df14b6e323f9e56685f58772f140515366c861cf9e0e11901b0dcb797f126",
+        "08cef1c542892adeb5d3e9e77feb668cc551d01c9075bafe90b80cdb35bdd100",
+        "abba488f9283221237b3eb639f5727e78d7e4f3201aaa8d4e46223013cfa02ac"
+      ],
+      "build_ms": 130.462,
+      "tls": "TLSv1.3",
+      "status": "received",
+      "message_id": "edc1bf42824b44d19551f20512a9ff3d",
+      "delay_ms": 20.441
+    },
+    {
+      "tunnel_id": "00174107927743da8f9898c7285fc321",
+      "state": "ACTIVE",
+      "route": [
+        "d095ea1cfc1e3dda276de59b584c280e16cb159b3998457e6c5bc1258beeb2d0",
+        "5e4df14b6e323f9e56685f58772f140515366c861cf9e0e11901b0dcb797f126",
+        "08cef1c542892adeb5d3e9e77feb668cc551d01c9075bafe90b80cdb35bdd100",
+        "abba488f9283221237b3eb639f5727e78d7e4f3201aaa8d4e46223013cfa02ac"
+      ],
+      "build_ms": 130.462,
+      "tls": "TLSv1.3",
+      "status": "received",
+      "message_id": "f5ab38204dd74859a26038d7bff9bd26",
+      "delay_ms": 14.903
+    },
+    {
+      "tunnel_id": "00174107927743da8f9898c7285fc321",
+      "state": "ACTIVE",
+      "route": [
+        "d095ea1cfc1e3dda276de59b584c280e16cb159b3998457e6c5bc1258beeb2d0",
+        "5e4df14b6e323f9e56685f58772f140515366c861cf9e0e11901b0dcb797f126",
+        "08cef1c542892adeb5d3e9e77feb668cc551d01c9075bafe90b80cdb35bdd100",
+        "abba488f9283221237b3eb639f5727e78d7e4f3201aaa8d4e46223013cfa02ac"
+      ],
+      "build_ms": 130.462,
+      "tls": "TLSv1.3",
+      "status": "received",
+      "message_id": "f14266e78fab4d82b945376718b82ed7",
+      "delay_ms": 27.669
+    },
+    {
+      "tunnel_id": "00174107927743da8f9898c7285fc321",
+      "state": "ACTIVE",
+      "route": [
+        "d095ea1cfc1e3dda276de59b584c280e16cb159b3998457e6c5bc1258beeb2d0",
+        "5e4df14b6e323f9e56685f58772f140515366c861cf9e0e11901b0dcb797f126",
+        "08cef1c542892adeb5d3e9e77feb668cc551d01c9075bafe90b80cdb35bdd100",
+        "abba488f9283221237b3eb639f5727e78d7e4f3201aaa8d4e46223013cfa02ac"
+      ],
+      "build_ms": 130.462,
+      "tls": "TLSv1.3",
+      "status": "received",
+      "message_id": "3b1ca8bab2a54981b10360a6866ae608",
+      "delay_ms": 26.326
+    },
+    {
+      "tunnel_id": "00174107927743da8f9898c7285fc321",
+      "state": "ACTIVE",
+      "route": [
+        "d095ea1cfc1e3dda276de59b584c280e16cb159b3998457e6c5bc1258beeb2d0",
+        "5e4df14b6e323f9e56685f58772f140515366c861cf9e0e11901b0dcb797f126",
+        "08cef1c542892adeb5d3e9e77feb668cc551d01c9075bafe90b80cdb35bdd100",
+        "abba488f9283221237b3eb639f5727e78d7e4f3201aaa8d4e46223013cfa02ac"
+      ],
+      "build_ms": 130.462,
+      "tls": "TLSv1.3",
+      "status": "received",
+      "message_id": "e8433c11fa124bc4bc6c33c4d4fa8ae4",
+      "delay_ms": 14.653
+    },
+    {
+      "tunnel_id": "00174107927743da8f9898c7285fc321",
+      "state": "ACTIVE",
+      "route": [
+        "d095ea1cfc1e3dda276de59b584c280e16cb159b3998457e6c5bc1258beeb2d0",
+        "5e4df14b6e323f9e56685f58772f140515366c861cf9e0e11901b0dcb797f126",
+        "08cef1c542892adeb5d3e9e77feb668cc551d01c9075bafe90b80cdb35bdd100",
+        "abba488f9283221237b3eb639f5727e78d7e4f3201aaa8d4e46223013cfa02ac"
+      ],
+      "build_ms": 130.462,
+      "tls": "TLSv1.3",
+      "status": "received",
+      "message_id": "c8d9e2193de44a2687b5eb56e00ebd88",
+      "delay_ms": 29.835
+    },
+    {
+      "tunnel_id": "00174107927743da8f9898c7285fc321",
+      "state": "ACTIVE",
+      "route": [
+        "d095ea1cfc1e3dda276de59b584c280e16cb159b3998457e6c5bc1258beeb2d0",
+        "5e4df14b6e323f9e56685f58772f140515366c861cf9e0e11901b0dcb797f126",
+        "08cef1c542892adeb5d3e9e77feb668cc551d01c9075bafe90b80cdb35bdd100",
+        "abba488f9283221237b3eb639f5727e78d7e4f3201aaa8d4e46223013cfa02ac"
+      ],
+      "build_ms": 130.462,
+      "tls": "TLSv1.3",
+      "status": "received",
+      "message_id": "a1a49ca8bc924c978395eeebbdc8a522",
+      "delay_ms": 29.146
+    },
+    {
+      "tunnel_id": "00174107927743da8f9898c7285fc321",
+      "state": "ACTIVE",
+      "route": [
+        "d095ea1cfc1e3dda276de59b584c280e16cb159b3998457e6c5bc1258beeb2d0",
+        "5e4df14b6e323f9e56685f58772f140515366c861cf9e0e11901b0dcb797f126",
+        "08cef1c542892adeb5d3e9e77feb668cc551d01c9075bafe90b80cdb35bdd100",
+        "abba488f9283221237b3eb639f5727e78d7e4f3201aaa8d4e46223013cfa02ac"
+      ],
+      "build_ms": 130.462,
+      "tls": "TLSv1.3",
+      "status": "received",
+      "message_id": "a7f1d5a882424bae94e4fb50c1150fd9",
+      "delay_ms": 17.251
+    },
+    {
+      "tunnel_id": "00174107927743da8f9898c7285fc321",
+      "state": "ACTIVE",
+      "route": [
+        "d095ea1cfc1e3dda276de59b584c280e16cb159b3998457e6c5bc1258beeb2d0",
+        "5e4df14b6e323f9e56685f58772f140515366c861cf9e0e11901b0dcb797f126",
+        "08cef1c542892adeb5d3e9e77feb668cc551d01c9075bafe90b80cdb35bdd100",
+        "abba488f9283221237b3eb639f5727e78d7e4f3201aaa8d4e46223013cfa02ac"
+      ],
+      "build_ms": 130.462,
+      "tls": "TLSv1.3",
+      "status": "received",
+      "message_id": "7d4829c605274c5b99b71df6c33a034a",
+      "delay_ms": 16.207
+    },
+    {
+      "tunnel_id": "00174107927743da8f9898c7285fc321",
+      "state": "ACTIVE",
+      "route": [
+        "d095ea1cfc1e3dda276de59b584c280e16cb159b3998457e6c5bc1258beeb2d0",
+        "5e4df14b6e323f9e56685f58772f140515366c861cf9e0e11901b0dcb797f126",
+        "08cef1c542892adeb5d3e9e77feb668cc551d01c9075bafe90b80cdb35bdd100",
+        "abba488f9283221237b3eb639f5727e78d7e4f3201aaa8d4e46223013cfa02ac"
+      ],
+      "build_ms": 130.462,
+      "tls": "TLSv1.3",
+      "status": "received",
+      "message_id": "5c68f39b45554f1d8d148bdb26cf2b9a",
+      "delay_ms": 24.715
+    },
+    {
+      "tunnel_id": "00174107927743da8f9898c7285fc321",
+      "state": "ACTIVE",
+      "route": [
+        "d095ea1cfc1e3dda276de59b584c280e16cb159b3998457e6c5bc1258beeb2d0",
+        "5e4df14b6e323f9e56685f58772f140515366c861cf9e0e11901b0dcb797f126",
+        "08cef1c542892adeb5d3e9e77feb668cc551d01c9075bafe90b80cdb35bdd100",
+        "abba488f9283221237b3eb639f5727e78d7e4f3201aaa8d4e46223013cfa02ac"
+      ],
+      "build_ms": 130.462,
+      "tls": "TLSv1.3",
+      "status": "received",
+      "message_id": "6d46d487706f4eb39f4801f68d82f26f",
+      "delay_ms": 23.762
+    },
+    {
+      "tunnel_id": "00174107927743da8f9898c7285fc321",
+      "state": "ACTIVE",
+      "route": [
+        "d095ea1cfc1e3dda276de59b584c280e16cb159b3998457e6c5bc1258beeb2d0",
+        "5e4df14b6e323f9e56685f58772f140515366c861cf9e0e11901b0dcb797f126",
+        "08cef1c542892adeb5d3e9e77feb668cc551d01c9075bafe90b80cdb35bdd100",
+        "abba488f9283221237b3eb639f5727e78d7e4f3201aaa8d4e46223013cfa02ac"
+      ],
+      "build_ms": 130.462,
+      "tls": "TLSv1.3",
+      "status": "received",
+      "message_id": "c595e9e6d2f244cda0bae3960e215833",
+      "delay_ms": 20.338
+    },
+    {
+      "tunnel_id": "00174107927743da8f9898c7285fc321",
+      "state": "ACTIVE",
+      "route": [
+        "d095ea1cfc1e3dda276de59b584c280e16cb159b3998457e6c5bc1258beeb2d0",
+        "5e4df14b6e323f9e56685f58772f140515366c861cf9e0e11901b0dcb797f126",
+        "08cef1c542892adeb5d3e9e77feb668cc551d01c9075bafe90b80cdb35bdd100",
+        "abba488f9283221237b3eb639f5727e78d7e4f3201aaa8d4e46223013cfa02ac"
+      ],
+      "build_ms": 130.462,
+      "tls": "TLSv1.3",
+      "status": "received",
+      "message_id": "bb80fd0ad4c747f1b98dc741f789c573",
+      "delay_ms": 25.276
+    },
+    {
+      "tunnel_id": "00174107927743da8f9898c7285fc321",
+      "state": "ACTIVE",
+      "route": [
+        "d095ea1cfc1e3dda276de59b584c280e16cb159b3998457e6c5bc1258beeb2d0",
+        "5e4df14b6e323f9e56685f58772f140515366c861cf9e0e11901b0dcb797f126",
+        "08cef1c542892adeb5d3e9e77feb668cc551d01c9075bafe90b80cdb35bdd100",
+        "abba488f9283221237b3eb639f5727e78d7e4f3201aaa8d4e46223013cfa02ac"
+      ],
+      "build_ms": 130.462,
+      "tls": "TLSv1.3",
+      "status": "received",
+      "message_id": "bdd876150af74414a7a75163d6759735",
+      "delay_ms": 34.371
+    },
+    {
+      "tunnel_id": "00174107927743da8f9898c7285fc321",
+      "state": "ACTIVE",
+      "route": [
+        "d095ea1cfc1e3dda276de59b584c280e16cb159b3998457e6c5bc1258beeb2d0",
+        "5e4df14b6e323f9e56685f58772f140515366c861cf9e0e11901b0dcb797f126",
+        "08cef1c542892adeb5d3e9e77feb668cc551d01c9075bafe90b80cdb35bdd100",
+        "abba488f9283221237b3eb639f5727e78d7e4f3201aaa8d4e46223013cfa02ac"
+      ],
+      "build_ms": 130.462,
+      "tls": "TLSv1.3",
+      "status": "received",
+      "message_id": "49c549ca49224fe2b78b763f67f375ad",
+      "delay_ms": 20.006
+    },
+    {
+      "tunnel_id": "00174107927743da8f9898c7285fc321",
+      "state": "ACTIVE",
+      "route": [
+        "d095ea1cfc1e3dda276de59b584c280e16cb159b3998457e6c5bc1258beeb2d0",
+        "5e4df14b6e323f9e56685f58772f140515366c861cf9e0e11901b0dcb797f126",
+        "08cef1c542892adeb5d3e9e77feb668cc551d01c9075bafe90b80cdb35bdd100",
+        "abba488f9283221237b3eb639f5727e78d7e4f3201aaa8d4e46223013cfa02ac"
+      ],
+      "build_ms": 130.462,
+      "tls": "TLSv1.3",
+      "status": "received",
+      "message_id": "9ca41ec101db4c31a35c0d8d8cd3b154",
+      "delay_ms": 22.054
+    },
+    {
+      "tunnel_id": "00174107927743da8f9898c7285fc321",
+      "state": "ACTIVE",
+      "route": [
+        "d095ea1cfc1e3dda276de59b584c280e16cb159b3998457e6c5bc1258beeb2d0",
+        "5e4df14b6e323f9e56685f58772f140515366c861cf9e0e11901b0dcb797f126",
+        "08cef1c542892adeb5d3e9e77feb668cc551d01c9075bafe90b80cdb35bdd100",
+        "abba488f9283221237b3eb639f5727e78d7e4f3201aaa8d4e46223013cfa02ac"
+      ],
+      "build_ms": 130.462,
+      "tls": "TLSv1.3",
+      "status": "received",
+      "message_id": "672e98db2eb045e1a679aa97c0e06f01",
+      "delay_ms": 24.764
+    },
+    {
+      "tunnel_id": "00174107927743da8f9898c7285fc321",
+      "state": "ACTIVE",
+      "route": [
+        "d095ea1cfc1e3dda276de59b584c280e16cb159b3998457e6c5bc1258beeb2d0",
+        "5e4df14b6e323f9e56685f58772f140515366c861cf9e0e11901b0dcb797f126",
+        "08cef1c542892adeb5d3e9e77feb668cc551d01c9075bafe90b80cdb35bdd100",
+        "abba488f9283221237b3eb639f5727e78d7e4f3201aaa8d4e46223013cfa02ac"
+      ],
+      "build_ms": 130.462,
+      "tls": "TLSv1.3",
+      "status": "received",
+      "message_id": "161e3d3098904d3ca6e83c6dac7d6e49",
+      "delay_ms": 19.721
+    }
+  ],
+  "stopped": "5e4df14b6e323f9e56685f58772f140515366c861cf9e0e11901b0dcb797f126",
+  "restored": {
+    "tunnel_id": "99f7fed53ab4465cb807b9440ecdd0ee",
+    "state": "ACTIVE",
+    "route": [
+      "d095ea1cfc1e3dda276de59b584c280e16cb159b3998457e6c5bc1258beeb2d0",
+      "2a83d0d19951b969cfcd7fdf997aa7c0e7f54503eb509bd529163eeec39e9975",
+      "26cf8cea5836cf4bbdde0124631ea846bc47f4932778e3001dbd2b5bd1cbcedd",
+      "abba488f9283221237b3eb639f5727e78d7e4f3201aaa8d4e46223013cfa02ac"
+    ],
+    "build_ms": 145.951,
+    "tls": "TLSv1.3",
+    "status": "received",
+    "message_id": "462fdc3c57f0450f8f4933e50c4db13a",
+    "delay_ms": 167.467
+  },
+  "recovery_ms": 170.118,
+  "repeat": {
+    "tunnel_id": "99f7fed53ab4465cb807b9440ecdd0ee",
+    "state": "ACTIVE",
+    "route": [
+      "d095ea1cfc1e3dda276de59b584c280e16cb159b3998457e6c5bc1258beeb2d0",
+      "2a83d0d19951b969cfcd7fdf997aa7c0e7f54503eb509bd529163eeec39e9975",
+      "26cf8cea5836cf4bbdde0124631ea846bc47f4932778e3001dbd2b5bd1cbcedd",
+      "abba488f9283221237b3eb639f5727e78d7e4f3201aaa8d4e46223013cfa02ac"
+    ],
+    "build_ms": 145.951,
+    "tls": "TLSv1.3",
+    "status": "duplicate",
+    "message_id": "0144d3d67a2d4859a6131edbf3c3cbee",
+    "delay_ms": 15.617
+  },
+  "received": 32,
+  "closed": {
+    "state": "DEAD"
+  },
+  "marker_visible": false
+}

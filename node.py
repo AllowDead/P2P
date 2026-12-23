@@ -9,6 +9,8 @@ import uuid
 from pathlib import Path
 
 from identity import Identity, Records, check_id, check_peer, key_for
+from tunnel import Tunnels
+from wire import TUNNEL_BUILD, TUNNEL_BUILD_FAIL, TUNNEL_DATA, TUNNEL_CLOSE
 from transport_check import transport
 from routing import Routing, nearest
 from wire import (BITS, CFG, ERROR, FIND_NODE, FIND_VALUE, PING, REPLIES, STORE,
@@ -25,6 +27,7 @@ class Node:
         self.table = Routing(self.identity.id)
         self.records = Records(directory)
         self.log = Path(directory) / "events.jsonl"
+        self.tunnels = Tunnels(self)
         self.publishing = False
         self.reject_store = False
         self.pause_lookup = False
@@ -59,13 +62,16 @@ class Node:
                     sender = check_peer(msg["sender"])
                     if sender["public"] != public:
                         raise ValueError("Certificate sender mismatch")
-                    if not msg.get("probe"):
-                        await self.table.learn(sender, self.alive)
-                    body = self.answer(kind, msg)
+                    if kind in (TUNNEL_BUILD, TUNNEL_DATA, TUNNEL_CLOSE):
+                        body = await self.tunnels.handle(kind, msg)
+                    else:
+                        if not msg.get("probe"):
+                            await self.table.learn(sender, self.alive)
+                        body = self.answer(kind, msg)
                     self.actions += 1
                     reply = frame(REPLIES[kind], encode(dict(body, sender=self.peer)), ident, 1)
                 except FAILURES as exc:
-                    reply = frame(ERROR, encode({"error": str(exc)}), ident, 3)
+                    reply = frame(TUNNEL_BUILD_FAIL if kind == TUNNEL_BUILD else ERROR, encode({"error": str(exc)}), ident, 3)
                 writer.write(reply)
                 await writer.drain()
         except FAILURES:
@@ -106,7 +112,9 @@ class Node:
 
     async def alive(self, peer):
         try:
-            await self.exchange(peer["addr"], PING, peer["id"], probe=True)
+            # Проверка старого контакта должна оставить время на ответ исходному RPC.
+            async with asyncio.timeout(CFG["timeout"] / 2):
+                await self.exchange(peer["addr"], PING, peer["id"], probe=True)
             return True
         except FAILURES:
             return False
@@ -205,6 +213,8 @@ class Node:
 
     async def command(self, cmd):
         action = cmd["action"]
+        if action in ("build", "send", "close", "history", "tunnel"):
+            return await self.tunnels.command(cmd)
         if action == "actions":
             return {"count": self.actions}
         if action == "reject_store":
@@ -237,7 +247,8 @@ class Node:
 async def main():
     node = Node(sys.argv[1])
     await node.start()
-    tasks = [asyncio.create_task(node.maintain(CFG["refresh"], False)),
+    tasks = [asyncio.create_task(node.tunnels.monitor()),
+             asyncio.create_task(node.maintain(CFG["refresh"], False)),
              asyncio.create_task(node.maintain(CFG["republish"], True))]
     print(json.dumps(node.peer), flush=True)
     try:

@@ -1,0 +1,11 @@
+﻿pair,bootstrap,seed,cold_ms,incomplete,lookups,found,success_rate,replicas,keeper_ok,seed_node_ok,seed_value_ok,candidate_ok,build_ms,first_ms,messages,relay_ok,recovery_ms,duplicate
+pair_1,ring,1301,2559.648,13,30,30,1.0,3,True,True,True,True,75.28,14.807,30,True,99.841,duplicate
+pair_1,star,1301,2554.177,13,30,30,1.0,3,True,True,True,True,75.7,11.524,30,True,74.62,duplicate
+pair_2,ring,1302,2665.693,13,30,30,1.0,3,True,True,True,True,128.436,13.113,30,True,140.861,duplicate
+pair_2,star,1302,2892.695,13,30,30,1.0,3,True,True,True,True,93.542,11.587,30,True,107.914,duplicate
+pair_3,ring,1303,3272.803,13,30,30,1.0,3,True,True,True,True,158.955,31.537,30,True,128.549,duplicate
+pair_3,star,1303,3097.812,13,30,30,1.0,3,True,True,True,True,130.462,30.036,30,True,170.118,duplicate
+pair_4,ring,1304,3125.871,13,30,30,1.0,3,True,True,True,True,92.794,10.687,30,True,106.785,duplicate
+pair_4,star,1304,3424.209,13,30,30,1.0,3,True,True,True,True,77.426,11.775,30,True,84.882,duplicate
+pair_5,ring,1305,2996.616,13,30,30,1.0,3,True,True,True,True,65.156,11.476,30,True,110.311,duplicate
+pair_5,star,1305,2623.325,13,30,30,1.0,3,True,True,True,True,119.096,23.176,30,True,98.268,duplicate

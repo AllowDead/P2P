@@ -66,6 +66,10 @@ def context(owner, server=False):
 
 def remote(writer, expected=None):
     tls = writer.get_extra_info("ssl_object")
+    return check_tls(tls, expected)
+
+
+def check_tls(tls, expected):
     if not tls or tls.version() != "TLSv1.3" or tls.session_reused:
         raise ValueError("TLS policy")
     key = x509.load_der_x509_certificate(tls.getpeercert(binary_form=True)).public_key()

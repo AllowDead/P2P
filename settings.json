@@ -8,5 +8,11 @@
   "refresh": 30,
   "timeout": 2,
   "max_payload": 65536,
-  "NODE_ID_BITS": 256
+  "NODE_ID_BITS": 256,
+  "relay_count": 2,
+  "max_hops": 3,
+  "tunnel_ttl": 90,
+  "heartbeat": 5,
+  "pool_size": 1,
+  "failure_threshold": 1
 }

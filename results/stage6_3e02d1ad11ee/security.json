@@ -1,0 +1,58 @@
+{
+  "marker": "P2P-STAGE4-0f57ee71f0f4439b8b3237af22977e7c",
+  "tls_rejections": {
+    "handshake": "DECRYPTION_FAILED_OR_BAD_RECORD_MAC",
+    "ciphertext": "DECRYPTION_FAILED_OR_BAD_RECORD_MAC",
+    "foreign_ca": "CERTIFICATE_VERIFY_FAILED",
+    "foreign_client": "CERTIFICATE_VERIFY_FAILED",
+    "tls12": "UNSUPPORTED_PROTOCOL",
+    "tls_duplicate": "DECRYPTION_FAILED_OR_BAD_RECORD_MAC"
+  },
+  "checks": {
+    "wrong_server_id": "Certificate NodeID mismatch",
+    "control": {
+      "actions": 1,
+      "result": "accepted"
+    },
+    "same_session": {
+      "actions": 0,
+      "result": "Replay rejected"
+    },
+    "closed_session": {
+      "actions": 0,
+      "result": "Replay rejected"
+    },
+    "wrong_identity": {
+      "actions": 0,
+      "result": "Certificate sender mismatch"
+    },
+    "wrong_node_id": {
+      "actions": 0,
+      "result": "Ключ не соответствует NodeID"
+    },
+    "signature": {
+      "actions": 0,
+      "result": "Неверная подпись"
+    },
+    "store": {
+      "actions": 1,
+      "result": "accepted"
+    },
+    "rollback": {
+      "actions": 0,
+      "result": "Откат или конфликт версии"
+    },
+    "final_control": {
+      "actions": 1,
+      "result": "accepted"
+    }
+  },
+  "version": "TLSv1.3",
+  "cipher": "TLS_AES_256_GCM_SHA384",
+  "reused": false,
+  "server_id": "17022a0bc0cbfadab27243ec78df8007dc744e4161b820d90cc5478b832716b1",
+  "client_id": "9efd7b8cf388c89d2e5d842985dea67a10845157f2b2ed6cac188e0fa0667bae",
+  "records": 19,
+  "marker_visible": false,
+  "passed": true
+}

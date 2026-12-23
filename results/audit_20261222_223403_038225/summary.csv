@@ -1,0 +1,11 @@
+﻿folder,system,bootstrap,nodes,pong,cold_ms,incomplete,found,acks,after_failure,after_seed,candidate,tls,security,marker_visible
+20261222_223408_bd2dea42,Windows,star,13,100,6017.258,13,30,3,True,True,True,TLSv1.3,True,False
+20261222_223427_c55b54f7,Windows,star,13,100,5907.924,13,30,3,True,True,True,TLSv1.3,True,False
+20261222_223443_4db38ddc,Windows,star,13,100,4716.39,13,30,3,True,True,True,TLSv1.3,True,False
+20261222_223457_8a17d8da,Windows,star,13,100,4638.082,13,30,3,True,True,True,TLSv1.3,True,False
+20261222_223516_b9ebcc0a,Windows,star,13,100,4761.792,13,30,3,True,True,True,TLSv1.3,True,False
+20261222_223534_2d402ab0,Windows,ring,13,100,4597.654,13,30,3,True,True,True,TLSv1.3,True,False
+20261222_223551_b7b5f616,Windows,ring,13,100,4604.432,13,30,3,True,True,True,TLSv1.3,True,False
+20261222_223609_5fd42969,Windows,ring,13,100,4698.49,13,30,3,True,True,True,TLSv1.3,True,False
+20261222_223630_9274b8c8,Windows,ring,13,100,4618.682,13,30,3,True,True,True,TLSv1.3,True,False
+20261222_223645_588ed241,Windows,ring,13,100,4750.426,13,30,3,True,True,True,TLSv1.3,True,False

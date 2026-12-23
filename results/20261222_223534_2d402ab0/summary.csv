@@ -1,0 +1,2 @@
+﻿bootstrap,nodes,pong,cold_ms,incomplete,found,acks,after_failure,after_seed,candidate,tls,security,marker_visible
+ring,13,100,4597.654,13,30,3,True,True,True,TLSv1.3,True,False

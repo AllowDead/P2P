@@ -2,3 +2,7 @@
 __pycache__/
 *.pyc
 .env
+*.key
+*.pem
+state-*/
+.idea/
